@@ -1,3 +1,5 @@
+import org.jetbrains.grammarkit.tasks.GenerateParserTask
+
 plugins {
     `java-library`
     alias(libs.plugins.grammar.kit.composer)
@@ -6,6 +8,11 @@ plugins {
 
 grammarKit {
     intellijRelease.set(libs.versions.intellijPlatform)
+}
+
+// Standalone Grammar-Kit has no IDE installation for the IntelliJ registry to discover.
+tasks.withType<GenerateParserTask>().configureEach {
+    systemProperty("idea.home.path", temporaryDir.absolutePath)
 }
 
 tasks.matching { task -> task.name == "lintKotlinMain" }.configureEach {

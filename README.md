@@ -43,7 +43,7 @@ Apply sqldelight-check and add Oracle metadata and rules to the checked project:
 
 ```kotlin
 plugins {
-    id("dev.s7a.sqldelight.check") version "0.3.0"
+    id("dev.s7a.sqldelight.check") version "0.3.3"
 }
 
 dependencies {

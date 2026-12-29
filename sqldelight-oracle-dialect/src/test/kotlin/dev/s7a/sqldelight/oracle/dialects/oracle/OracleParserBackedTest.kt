@@ -10381,6 +10381,7 @@ private data class OracleParserTestDatabaseProperties(
     override val compilationUnits: List<SqlDelightCompilationUnit> = listOf(compilationUnit)
     override val generateAsync: Boolean = false
     override val expandSelectStar: Boolean = true
+    override val codegenExcludedColumns: Set<String> = emptySet()
     override val treatNullAsUnknownForEquality: Boolean = false
 }
 

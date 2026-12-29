@@ -1,3 +1,4 @@
+import org.gradle.api.tasks.testing.logging.TestExceptionFormat
 import org.jetbrains.grammarkit.tasks.GenerateParserTask
 
 plugins {
@@ -10,9 +11,14 @@ grammarKit {
     intellijRelease.set(libs.versions.intellijPlatform)
 }
 
-// Standalone Grammar-Kit has no IDE installation for the IntelliJ registry to discover.
+// Both Grammar-Kit and the parser tests run the IntelliJ platform outside an IDE.
 tasks.withType<GenerateParserTask>().configureEach {
     systemProperty("idea.home.path", temporaryDir.absolutePath)
+}
+
+tasks.test {
+    systemProperty("idea.home.path", temporaryDir.absolutePath)
+    testLogging.exceptionFormat = TestExceptionFormat.FULL
 }
 
 tasks.matching { task -> task.name == "lintKotlinMain" }.configureEach {

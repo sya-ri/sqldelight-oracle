@@ -1,4 +1,4 @@
-import org.gradle.api.tasks.testing.logging.TestExceptionFormat
+import org.gradle.api.artifacts.component.ModuleComponentIdentifier
 import org.jetbrains.grammarkit.tasks.GenerateParserTask
 
 plugins {
@@ -17,7 +17,14 @@ tasks.withType<GenerateParserTask>().configureEach {
 }
 
 tasks.test {
-    testLogging.exceptionFormat = TestExceptionFormat.FULL
+    // compiler-env embeds older JNA classes without their matching native library.
+    // Load the complete JNA distribution first so Testcontainers can connect to Docker.
+    val jna = configurations.testRuntimeClasspath.get().incoming.artifactView {
+        componentFilter { id ->
+            id is ModuleComponentIdentifier && id.group == "net.java.dev.jna" && id.module == "jna"
+        }
+    }
+    classpath = jna.files + classpath
 }
 
 tasks.matching { task -> task.name == "lintKotlinMain" }.configureEach {
@@ -49,7 +56,6 @@ dependencies {
     api(libs.sqldelight.dialect.api)
     compileOnly(libs.sqldelight.compiler.env)
     testCompileOnly(libs.sqldelight.compiler.env)
-    // Load JNA's matching Java and native libraries before compiler-env's bundled older classes.
     testRuntimeOnly(libs.jna)
     testRuntimeOnly(libs.sqldelight.compiler.env)
     testImplementation(libs.kotest.assertions.core)

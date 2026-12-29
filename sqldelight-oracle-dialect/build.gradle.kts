@@ -11,13 +11,12 @@ grammarKit {
     intellijRelease.set(libs.versions.intellijPlatform)
 }
 
-// Both Grammar-Kit and the parser tests run the IntelliJ platform outside an IDE.
+// Standalone Grammar-Kit has no IDE installation for the IntelliJ registry to discover.
 tasks.withType<GenerateParserTask>().configureEach {
     systemProperty("idea.home.path", temporaryDir.absolutePath)
 }
 
 tasks.test {
-    systemProperty("idea.home.path", temporaryDir.absolutePath)
     testLogging.exceptionFormat = TestExceptionFormat.FULL
 }
 
@@ -50,6 +49,8 @@ dependencies {
     api(libs.sqldelight.dialect.api)
     compileOnly(libs.sqldelight.compiler.env)
     testCompileOnly(libs.sqldelight.compiler.env)
+    // Load JNA's matching Java and native libraries before compiler-env's bundled older classes.
+    testRuntimeOnly(libs.jna)
     testRuntimeOnly(libs.sqldelight.compiler.env)
     testImplementation(libs.kotest.assertions.core)
     testImplementation(libs.kotest.framework.engine)

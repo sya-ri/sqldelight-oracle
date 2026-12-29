@@ -2,6 +2,7 @@
 dokka = "2.3.1"
 grammarKitComposer = "0.2.0"
 intellijPlatform = "233.14808.21"
+jna = "5.19.1"
 kotlin = "2.5.0"
 kotest = "6.3.0"
 kotlinter = "6.0.0"
@@ -24,6 +25,7 @@ maven-publish = { id = "com.vanniktech.maven.publish", version.ref = "mavenPubli
 
 [libraries]
 dokka-versioning-plugin = { module = "org.jetbrains.dokka:versioning-plugin", version.ref = "dokka" }
+jna = { module = "net.java.dev.jna:jna", version.ref = "jna" }
 kotest-assertions-core = { module = "io.kotest:kotest-assertions-core", version.ref = "kotest" }
 kotest-framework-engine = { module = "io.kotest:kotest-framework-engine", version.ref = "kotest" }
 kotest-runner-junit6 = { module = "io.kotest:kotest-runner-junit6", version.ref = "kotest" }

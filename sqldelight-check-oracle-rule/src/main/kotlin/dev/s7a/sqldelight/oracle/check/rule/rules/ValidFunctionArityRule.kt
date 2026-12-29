@@ -573,24 +573,34 @@ private fun String.functionArgumentCountAt(
         "COLLECT",
         "JSON_ARRAYAGG",
         "XMLAGG",
-        -> return functionArgumentCountBeforeTopLevelClause(openParenthesisOffset, closeParenthesisOffset, listOf("ORDER", "BY"))
+        -> {
+            return functionArgumentCountBeforeTopLevelClause(openParenthesisOffset, closeParenthesisOffset, listOf("ORDER", "BY"))
+        }
 
         "JSON_EXISTS",
-        -> return functionArgumentCountBeforeTopLevelClause(openParenthesisOffset, closeParenthesisOffset, listOf("PASSING"))
+        -> {
+            return functionArgumentCountBeforeTopLevelClause(openParenthesisOffset, closeParenthesisOffset, listOf("PASSING"))
+        }
 
         "JSON_OBJECTAGG",
-        -> return jsonObjectAggLogicalArgumentCount(openParenthesisOffset, closeParenthesisOffset)
+        -> {
+            return jsonObjectAggLogicalArgumentCount(openParenthesisOffset, closeParenthesisOffset)
+        }
 
         "XMLQUERY",
         "XMLEXISTS",
-        -> return functionArgumentCountBeforeFirstTopLevelClause(
-            openParenthesisOffset = openParenthesisOffset,
-            closeParenthesisOffset = closeParenthesisOffset,
-            clauses = listOf(listOf("PASSING"), listOf("RETURNING", "CONTENT")),
-        )
+        -> {
+            return functionArgumentCountBeforeFirstTopLevelClause(
+                openParenthesisOffset = openParenthesisOffset,
+                closeParenthesisOffset = closeParenthesisOffset,
+                clauses = listOf(listOf("PASSING"), listOf("RETURNING", "CONTENT")),
+            )
+        }
 
         "XMLTABLE",
-        -> return xmlTableLogicalArgumentCount(openParenthesisOffset, closeParenthesisOffset)
+        -> {
+            return xmlTableLogicalArgumentCount(openParenthesisOffset, closeParenthesisOffset)
+        }
     }
 
     var argumentStart = openParenthesisOffset + 1

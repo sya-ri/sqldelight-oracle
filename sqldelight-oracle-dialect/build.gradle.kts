@@ -40,7 +40,7 @@ dependencies {
     testRuntimeOnly(libs.sqldelight.compiler.env)
     testImplementation(libs.kotest.assertions.core)
     testImplementation(libs.kotest.framework.engine)
-    testImplementation(libs.kotest.runner.junit5)
+    testImplementation(libs.kotest.runner.junit6)
     testImplementation(libs.ojdbc11)
     testImplementation(libs.sqldelight.gradle.plugin)
     testImplementation(libs.sql.psi.environment)

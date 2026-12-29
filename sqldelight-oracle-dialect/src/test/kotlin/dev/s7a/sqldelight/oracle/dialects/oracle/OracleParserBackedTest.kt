@@ -10210,7 +10210,7 @@ private val oracleParserBackedValidationFailureLimit: Int =
     System.getenv("ORACLE_VALIDATION_FAILURE_LIMIT")?.toIntOrNull() ?: 20
 
 private val oracleParserBackedValidationImage: String =
-    System.getenv("ORACLE_TESTCONTAINERS_IMAGE") ?: "gvenzl/oracle-free:23.26.2-slim-faststart"
+    System.getenv("ORACLE_TESTCONTAINERS_IMAGE") ?: "gvenzl/oracle-free:23.26.4-slim-faststart"
 
 private val oracleParserBackedValidationSharedMemoryBytes: Long =
     System.getenv("ORACLE_TESTCONTAINERS_SHM_BYTES")?.toLongOrNull() ?: 2L * 1024L * 1024L * 1024L

@@ -8,5 +8,5 @@ dependencies {
     testImplementation(libs.sqldelight.check.api)
     testImplementation(libs.kotest.assertions.core)
     testImplementation(libs.kotest.framework.engine)
-    testImplementation(libs.kotest.runner.junit5)
+    testImplementation(libs.kotest.runner.junit6)
 }

@@ -573,24 +573,34 @@ private fun String.functionArgumentCountAt(
         "COLLECT",
         "JSON_ARRAYAGG",
         "XMLAGG",
-        -> return functionArgumentCountBeforeTopLevelClause(openParenthesisOffset, closeParenthesisOffset, listOf("ORDER", "BY"))
+        -> {
+            return functionArgumentCountBeforeTopLevelClause(openParenthesisOffset, closeParenthesisOffset, listOf("ORDER", "BY"))
+        }
 
         "JSON_EXISTS",
-        -> return functionArgumentCountBeforeTopLevelClause(openParenthesisOffset, closeParenthesisOffset, listOf("PASSING"))
+        -> {
+            return functionArgumentCountBeforeTopLevelClause(openParenthesisOffset, closeParenthesisOffset, listOf("PASSING"))
+        }
 
         "JSON_OBJECTAGG",
-        -> return jsonObjectAggLogicalArgumentCount(openParenthesisOffset, closeParenthesisOffset)
+        -> {
+            return jsonObjectAggLogicalArgumentCount(openParenthesisOffset, closeParenthesisOffset)
+        }
 
         "XMLQUERY",
         "XMLEXISTS",
-        -> return functionArgumentCountBeforeFirstTopLevelClause(
-            openParenthesisOffset = openParenthesisOffset,
-            closeParenthesisOffset = closeParenthesisOffset,
-            clauses = listOf(listOf("PASSING"), listOf("RETURNING", "CONTENT")),
-        )
+        -> {
+            return functionArgumentCountBeforeFirstTopLevelClause(
+                openParenthesisOffset = openParenthesisOffset,
+                closeParenthesisOffset = closeParenthesisOffset,
+                clauses = listOf(listOf("PASSING"), listOf("RETURNING", "CONTENT")),
+            )
+        }
 
         "XMLTABLE",
-        -> return xmlTableLogicalArgumentCount(openParenthesisOffset, closeParenthesisOffset)
+        -> {
+            return xmlTableLogicalArgumentCount(openParenthesisOffset, closeParenthesisOffset)
+        }
     }
 
     var argumentStart = openParenthesisOffset + 1
@@ -892,10 +902,10 @@ private fun String.hasNonWhitespace(
 private fun Char.isFunctionRuleIdentifierPart(): Boolean = isLetterOrDigit() || this == '_' || this == '$' || this == '#'
 
 private fun String.isVectorTypeContext(vectorOffset: Int): Boolean {
-    val previousWord = previousFunctionRuleWord(vectorOffset) ?: return false
-    if (previousWord.text in setOf("AS", "RETURNING")) return true
+    val [word, wordStart] = previousFunctionRuleWord(vectorOffset) ?: return false
+    if (word in setOf("AS", "RETURNING")) return true
 
-    val previousSignificant = previousNonWhitespaceBefore(previousWord.startOffset) ?: return false
+    val previousSignificant = previousNonWhitespaceBefore(wordStart) ?: return false
     if (this[previousSignificant] != '(' && this[previousSignificant] != ',') return false
 
     val statementStart = lastIndexOf(';', startIndex = vectorOffset).let { index -> if (index == -1) 0 else index + 1 }

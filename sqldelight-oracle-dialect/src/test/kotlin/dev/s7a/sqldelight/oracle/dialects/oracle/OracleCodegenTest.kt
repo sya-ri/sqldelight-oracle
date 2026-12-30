@@ -60,6 +60,8 @@ class OracleCodegenTest :
                 )
             generated.contentsByFile.getValue("com/example/TestQueries.kt") shouldBe
                 """
+                @file:Suppress("REDUNDANT_VISIBILITY_MODIFIER", "ASSIGNED_VALUE_IS_NEVER_READ")
+
                 package com.example
 
                 import app.cash.sqldelight.TransacterImpl
@@ -200,6 +202,8 @@ class OracleCodegenTest :
             generated.fileNames shouldContain "com/example/TestQueries.kt"
             generated.contentsByFile.getValue("com/example/TestQueries.kt") shouldBe
                 """
+                @file:Suppress("REDUNDANT_VISIBILITY_MODIFIER", "ASSIGNED_VALUE_IS_NEVER_READ")
+
                 package com.example
 
                 import app.cash.sqldelight.Query
@@ -2258,6 +2262,8 @@ class OracleCodegenTest :
                 )
             generated.contentsByFile.getValue("com/example/Sample.kt") shouldBe
                 """
+                @file:Suppress("REDUNDANT_VISIBILITY_MODIFIER", "ASSIGNED_VALUE_IS_NEVER_READ")
+
                 package com.example
 
                 import app.cash.sqldelight.ColumnAdapter
@@ -2282,6 +2288,8 @@ class OracleCodegenTest :
                 """.trimIndent() + "\n"
             generated.contentsByFile.getValue("com/example/TestQueries.kt") shouldBe
                 """
+                @file:Suppress("REDUNDANT_VISIBILITY_MODIFIER", "ASSIGNED_VALUE_IS_NEVER_READ")
+
                 package com.example
 
                 import app.cash.sqldelight.Query
@@ -2444,5 +2452,6 @@ private data class OracleCodegenTestDatabaseProperties(
     override val deriveSchemaFromMigrations: Boolean = false
     override val generateAsync: Boolean = false
     override val expandSelectStar: Boolean = true
+    override val codegenExcludedColumns: Set<String> = emptySet()
     override val treatNullAsUnknownForEquality: Boolean = false
 }

@@ -1,17 +1,18 @@
 [versions]
-dokka = "2.2.0"
+dokka = "2.3.1"
 grammarKitComposer = "0.2.0"
-intellijPlatform = "231.9392.1"
-kotlin = "2.4.0"
-kotest = "6.2.1"
-kotlinter = "5.5.0"
-kover = "0.9.8"
-mavenPublish = "0.37.0-rc1"
-ojdbc = "23.26.2.0.0"
-sqldelight = "2.3.2"
-sqldelightCheck = "0.3.0"
-sqlPsi = "0.7.3"
-testcontainers = "1.21.4"
+intellijPlatform = "233.14808.21"
+jna = "5.19.1"
+kotlin = "2.5.0"
+kotest = "6.3.0"
+kotlinter = "6.0.0"
+kover = "0.9.11"
+mavenPublish = "0.37.0"
+ojdbc = "23.26.4.0.0"
+sqldelight = "2.4.1"
+sqldelightCheck = "0.3.3"
+sqlPsi = "0.8.1"
+testcontainers = "2.0.5"
 
 [plugins]
 dokka = { id = "org.jetbrains.dokka", version.ref = "dokka" }
@@ -24,9 +25,10 @@ maven-publish = { id = "com.vanniktech.maven.publish", version.ref = "mavenPubli
 
 [libraries]
 dokka-versioning-plugin = { module = "org.jetbrains.dokka:versioning-plugin", version.ref = "dokka" }
+jna = { module = "net.java.dev.jna:jna", version.ref = "jna" }
 kotest-assertions-core = { module = "io.kotest:kotest-assertions-core", version.ref = "kotest" }
 kotest-framework-engine = { module = "io.kotest:kotest-framework-engine", version.ref = "kotest" }
-kotest-runner-junit5 = { module = "io.kotest:kotest-runner-junit5", version.ref = "kotest" }
+kotest-runner-junit6 = { module = "io.kotest:kotest-runner-junit6", version.ref = "kotest" }
 ojdbc11 = { module = "com.oracle.database.jdbc:ojdbc11", version.ref = "ojdbc" }
 sqldelight-dialect-api = { module = "app.cash.sqldelight:dialect-api", version.ref = "sqldelight" }
 sqldelight-core = { module = "app.cash.sqldelight:core", version.ref = "sqldelight" }
@@ -34,6 +36,6 @@ sqldelight-compiler-env = { module = "app.cash.sqldelight:compiler-env", version
 sqldelight-gradle-plugin = { module = "app.cash.sqldelight:gradle-plugin", version.ref = "sqldelight" }
 sqldelight-check-api = { module = "dev.s7a:sqldelight-check-api", version.ref = "sqldelightCheck" }
 sqldelight-check-rule-api = { module = "dev.s7a:sqldelight-check-rule-api", version.ref = "sqldelightCheck" }
-sql-psi-environment = { module = "app.cash.sql-psi:environment", version.ref = "sqlPsi" }
-testcontainers-junit-jupiter = { module = "org.testcontainers:junit-jupiter", version.ref = "testcontainers" }
-testcontainers-oracle-xe = { module = "org.testcontainers:oracle-xe", version.ref = "testcontainers" }
+sql-psi-environment = { module = "dev.lysine.sql-psi:environment", version.ref = "sqlPsi" }
+testcontainers-junit-jupiter = { module = "org.testcontainers:testcontainers-junit-jupiter", version.ref = "testcontainers" }
+testcontainers-oracle-xe = { module = "org.testcontainers:testcontainers-oracle-xe", version.ref = "testcontainers" }

@@ -47,7 +47,7 @@ For example, this runs the same gated tests against Oracle AI Database 26ai:
 
 ```shell
 ORACLE_TESTCONTAINERS=true \
-ORACLE_TESTCONTAINERS_IMAGE=gvenzl/oracle-free:23.26.2-slim-faststart \
+ORACLE_TESTCONTAINERS_IMAGE=gvenzl/oracle-free:23.26.4-slim-faststart \
 ORACLE_TESTCONTAINERS_SERVICE_NAME=FREEPDB1 \
 ./gradlew :sqldelight-oracle-dialect:test
 ```
@@ -66,7 +66,7 @@ Use the same image override variables as the smoke tests when validating against
 
 ```shell
 RUN_ORACLE_VALIDATION=true \
-ORACLE_TESTCONTAINERS_IMAGE=gvenzl/oracle-free:23.26.2-slim-faststart \
+ORACLE_TESTCONTAINERS_IMAGE=gvenzl/oracle-free:23.26.4-slim-faststart \
 ORACLE_TESTCONTAINERS_SERVICE_NAME=FREEPDB1 \
 ./gradlew :sqldelight-oracle-dialect:test --tests '*OracleParserBackedTest'
 ```
